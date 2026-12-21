@@ -1,0 +1,164 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+@import "@ionic/angular/css/palettes/dark.class.css";
+
+/* Permite animar el avance de los anillos de progreso */
+@property --p {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+h1, h2, h3, h4 {
+  color: var(--ion-color-primary);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Estructura común ---------- */
+.contenedor {
+  padding: 8px 16px 28px;
+}
+
+.seccion {
+  margin: 24px 4px 10px;
+  font-size: 1.2rem;
+}
+
+.pie {
+  display: flex;
+  gap: 10px;
+  padding: 8px 16px;
+
+  ion-button {
+    flex: 1;
+    margin: 0;
+  }
+}
+
+ion-card {
+  margin: 0 0 14px;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(20, 30, 60, 0.08);
+}
+
+ion-button {
+  --box-shadow: none;
+  font-weight: 600;
+}
+
+ion-progress-bar {
+  height: 8px;
+  border-radius: 4px;
+}
+
+.vacio {
+  text-align: center;
+  padding: 40px 20px;
+  opacity: 0.7;
+
+  ion-icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+  }
+}
+
+/* ---------- Animación de entrada (escalonada con --i) ---------- */
+.entra {
+  animation: entrar 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entra {
+    animation: none;
+  }
+}
+
+/* ---------- En pantallas grandes la app se ve dentro de un marco de celular ---------- */
+@media (min-width: 600px) and (min-height: 700px) {
+  html,
+  body {
+    background: radial-gradient(circle at 20% 10%, #2b3f77, #0f1830 70%) !important;
+  }
+
+  ion-app {
+    top: 16px;
+    bottom: 16px;
+    left: 50%;
+    right: auto;
+    width: 430px;
+    margin-left: -215px;
+    border-radius: 36px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ---------- Avatar, insignias y opción de desactivar animaciones ---------- */
+.avatar {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(20, 30, 60, 0.25);
+}
+
+html.sin-animaciones {
+  .entra,
+  .blob,
+  .logo,
+  .opcion,
+  app-anillo,
+  .confeti span {
+    animation: none !important;
+  }
+}
+
+@keyframes flotar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes pulso {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(242, 177, 52, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(242, 177, 52, 0);
+  }
+}
+
+ion-fab-button.pulso::part(native) {
+  animation: pulso 2.6s ease-out infinite;
+}

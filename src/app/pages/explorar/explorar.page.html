@@ -1,0 +1,71 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Explorar</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Explorar</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="contenedor">
+    <ion-searchbar placeholder="Buscar cursos y términos" [debounce]="200" (ionInput)="buscar($event.detail.value)"></ion-searchbar>
+
+    <div class="categorias">
+      @for (c of categorias; track c) {
+        <button type="button" class="categoria" [class.activa]="categoria() === c" (click)="categoria.set(c)">
+          {{ c }}
+        </button>
+      }
+    </div>
+
+    <h3 class="seccion">Cursos</h3>
+    <div class="rejilla">
+      @for (curso of cursos(); track curso.id; let i = $index) {
+        <ion-card class="tile entra" button [routerLink]="['/curso', curso.id]" [style.--c]="curso.color" [style.--i]="i">
+          <ion-icon class="marca" [name]="curso.icono"></ion-icon>
+          <div class="tile-icono"><ion-icon [name]="curso.icono"></ion-icon></div>
+          <h4>{{ curso.titulo }}</h4>
+          <p>{{ curso.nivel }}, {{ curso.lecciones.length }} lecciones</p>
+        </ion-card>
+      } @empty {
+        <div class="vacio ancho">
+          <ion-icon name="search-outline"></ion-icon>
+          <p>No encontramos cursos con esa búsqueda.</p>
+        </div>
+      }
+    </div>
+
+    <h3 class="seccion">Glosario</h3>
+    <p class="nota">{{ terminos().length }} de {{ totalTerminos() }} términos</p>
+
+    <ion-list [inset]="true" class="glosario">
+      <ion-accordion-group>
+        @for (t of terminos(); track t.cursoId + t.termino) {
+          <ion-accordion [value]="t.cursoId + t.termino">
+            <ion-item slot="header" lines="full">
+              <span class="punto" slot="start" [style.background]="t.color"></span>
+              <ion-label>{{ t.termino }}</ion-label>
+            </ion-item>
+            <div class="contenido" slot="content">
+              <p>{{ t.definicion }}</p>
+              <ion-chip [routerLink]="['/curso', t.cursoId]">
+                <ion-label>{{ t.cursoTitulo }}</ion-label>
+              </ion-chip>
+            </div>
+          </ion-accordion>
+        }
+      </ion-accordion-group>
+    </ion-list>
+
+    @if (terminos().length === 0) {
+      <div class="vacio">
+        <ion-icon name="search-outline"></ion-icon>
+        <p>No hay términos que coincidan.</p>
+      </div>
+    }
+  </div>
+</ion-content>

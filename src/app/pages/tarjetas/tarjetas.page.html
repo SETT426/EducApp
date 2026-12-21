@@ -1,0 +1,76 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="curso ? '/curso/' + curso.id : '/tabs/cursos'" text="Curso"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Tarjetas de estudio</ion-title>
+  </ion-toolbar>
+  @if (curso) {
+    <ion-progress-bar [value]="(indice() + 1) / total"></ion-progress-bar>
+  }
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (curso) {
+    <div class="contenedor" [style.--c]="curso.color">
+      <div class="barra">
+        <span class="contador">Tarjeta {{ indice() + 1 }} de {{ total }}</span>
+        <ion-chip color="success">
+          <ion-icon name="checkmark-done-outline"></ion-icon>
+          <ion-label>Sabes {{ progreso.tarjetasConocidas(curso.id).length }} de {{ total }}</ion-label>
+        </ion-chip>
+      </div>
+
+      @for (t of actual(); track t.i) {
+        <div class="escena entra" role="button" tabindex="0" (click)="voltear()" (keydown.enter)="voltear()">
+          <div class="tarjeta" [class.volteada]="volteada()" [class.sabida]="progreso.tarjetaConocida(curso.id, t.i)">
+            <div class="cara frente">
+              <ion-icon [name]="t.t.tipo === 'pregunta' ? 'help-circle-outline' : 'book-outline'"></ion-icon>
+              <span class="etiqueta">{{ t.t.tipo === 'pregunta' ? 'Pregunta' : 'Término' }}</span>
+              <h2>{{ t.t.frente }}</h2>
+              <span class="pista"><ion-icon name="swap-horizontal-outline"></ion-icon>Toca para ver la respuesta</span>
+            </div>
+            <div class="cara dorso">
+              <ion-icon name="checkmark-circle"></ion-icon>
+              <span class="etiqueta">{{ t.t.tipo === 'pregunta' ? 'Respuesta' : 'Definición' }}</span>
+              <h2>{{ t.t.dorso }}</h2>
+            </div>
+          </div>
+        </div>
+      }
+
+      <div class="valorar">
+        <ion-button shape="round" fill="outline" color="danger" (click)="marcar(false)">
+          <ion-icon slot="start" name="close-circle"></ion-icon>
+          Aún no la sé
+        </ion-button>
+        <ion-button shape="round" color="success" (click)="marcar(true)">
+          <ion-icon slot="start" name="checkmark-circle"></ion-icon>
+          Ya la sé
+        </ion-button>
+      </div>
+    </div>
+  } @else {
+    <div class="vacio">
+      <ion-icon name="search-outline"></ion-icon>
+      <p>No se encontraron las tarjetas.</p>
+    </div>
+  }
+</ion-content>
+
+@if (curso) {
+  <ion-footer class="ion-no-border">
+    <ion-toolbar>
+      <div class="pie">
+        <ion-button shape="round" size="large" fill="outline" [disabled]="indice() === 0" (click)="mover(-1)">
+          <ion-icon slot="start" name="arrow-back"></ion-icon>
+          Anterior
+        </ion-button>
+        <ion-button shape="round" size="large" [disabled]="indice() === total - 1" (click)="mover(1)">
+          Siguiente
+          <ion-icon slot="end" name="arrow-forward"></ion-icon>
+        </ion-button>
+      </div>
+    </ion-toolbar>
+  </ion-footer>
+}

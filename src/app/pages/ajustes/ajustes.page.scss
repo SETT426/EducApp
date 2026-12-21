@@ -1,0 +1,59 @@
+.perfil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 20px 20px;
+  text-align: center;
+  background: linear-gradient(160deg, rgba(58, 86, 165, 0.14), rgba(112, 72, 232, 0.1));
+
+  h2 {
+    margin: 14px 0 2px;
+    font-size: 1.4rem;
+  }
+
+  p {
+    margin: 0 0 16px;
+    font-size: 0.9rem;
+    opacity: 0.65;
+  }
+}
+
+.avatar.grande {
+  width: 84px;
+  height: 84px;
+  font-size: 2.2rem;
+}
+
+.colores {
+  display: flex;
+  gap: 12px;
+}
+
+.color {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 140ms ease;
+
+  &.activo {
+    border-color: var(--ion-text-color);
+    transform: scale(1.15);
+  }
+}
+
+.contenido {
+  padding: 4px 16px 16px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.version {
+  margin: 8px 0 28px;
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.5;
+}

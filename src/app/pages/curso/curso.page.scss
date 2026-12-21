@@ -1,0 +1,135 @@
+.portada {
+  margin-bottom: 4px;
+  padding: 22px 20px 20px;
+  border-radius: 26px;
+  color: #fff;
+  background: linear-gradient(145deg, var(--c), color-mix(in srgb, var(--c) 55%, #000));
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--c) 40%, transparent);
+
+  h2 {
+    margin: 14px 0 6px;
+    color: #fff;
+    font-size: 1.5rem;
+  }
+
+  p {
+    margin: 0 0 12px;
+    line-height: 1.45;
+    opacity: 0.92;
+  }
+
+  ion-chip {
+    --background: rgba(255, 255, 255, 0.2);
+    --color: #fff;
+    margin-inline-start: 0;
+  }
+}
+
+.icono-grande {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  font-size: 32px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.avance {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+
+  ion-progress-bar {
+    flex: 1;
+    --background: rgba(255, 255, 255, 0.3);
+    --progress-background: #fff;
+  }
+
+  span {
+    min-width: 36px;
+    text-align: right;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+}
+
+.leccion {
+  padding: 14px 16px;
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.numero {
+  flex: 0 0 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: 700;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+
+  ion-icon {
+    font-size: 26px;
+  }
+
+  &.hecha {
+    color: var(--ion-color-success);
+    background: rgba(var(--ion-color-success-rgb), 0.14);
+  }
+
+  &.tarjetas {
+    color: #d6336c;
+    background: rgba(214, 51, 108, 0.14);
+
+    ion-icon {
+      font-size: 22px;
+    }
+  }
+
+  &.trofeo {
+    color: #b7791f;
+    background: rgba(242, 177, 52, 0.22);
+
+    ion-icon {
+      font-size: 22px;
+    }
+  }
+}
+
+.datos-leccion {
+  flex: 1;
+  min-width: 0;
+
+  h4 {
+    margin: 0 0 2px;
+    font-size: 1rem;
+    color: var(--ion-text-color);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.65;
+  }
+}
+
+.flecha {
+  opacity: 0.35;
+}
+
+.glosario {
+  margin-inline: 0;
+}
+
+.contenido {
+  padding: 4px 16px 14px;
+  line-height: 1.5;
+  opacity: 0.85;
+}

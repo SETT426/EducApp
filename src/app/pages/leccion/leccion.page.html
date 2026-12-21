@@ -1,0 +1,77 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="curso ? '/curso/' + curso.id : '/tabs/cursos'" text="Curso"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Lección {{ indice + 1 }} de {{ total }}</ion-title>
+  </ion-toolbar>
+  @if (curso) {
+    <ion-progress-bar [value]="(indice + 1) / total"></ion-progress-bar>
+  }
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (curso && leccion) {
+    <div class="contenedor" [style.--c]="curso.color">
+      <div class="encabezado entra">
+        <ion-chip>
+          <ion-icon name="time-outline"></ion-icon>
+          <ion-label>{{ leccion.minutos }} min de lectura</ion-label>
+        </ion-chip>
+        @if (progreso.leccionCompletada(curso.id, leccion.id)) {
+          <ion-chip color="success">
+            <ion-icon name="checkmark-circle"></ion-icon>
+            <ion-label>Completada</ion-label>
+          </ion-chip>
+        }
+        <h2>{{ leccion.titulo }}</h2>
+      </div>
+
+      @for (parrafo of leccion.contenido; track $index; let i = $index) {
+        <ion-card class="bloque entra" [style.--i]="i + 1">
+          <p>{{ parrafo }}</p>
+        </ion-card>
+      }
+
+      <ion-card class="nota clave entra" [style.--i]="leccion.contenido.length + 1">
+        <div class="nota-icono"><ion-icon name="bulb-outline"></ion-icon></div>
+        <div>
+          <h4>Idea clave</h4>
+          <p>{{ leccion.clave }}</p>
+        </div>
+      </ion-card>
+
+      @if (leccion.dato) {
+        <ion-card class="nota dato entra" [style.--i]="leccion.contenido.length + 2">
+          <div class="nota-icono"><ion-icon name="sparkles-outline"></ion-icon></div>
+          <div>
+            <h4>¿Sabías que…?</h4>
+            <p>{{ leccion.dato }}</p>
+          </div>
+        </ion-card>
+      }
+    </div>
+  } @else {
+    <div class="vacio">
+      <ion-icon name="search-outline"></ion-icon>
+      <p>No se encontró la lección.</p>
+    </div>
+  }
+</ion-content>
+
+@if (curso && leccion) {
+  <ion-footer class="ion-no-border">
+    <ion-toolbar>
+      <div class="pie">
+        <ion-button shape="round" size="large" fill="outline" [disabled]="!anterior" (click)="irAnterior()">
+          <ion-icon slot="start" name="arrow-back"></ion-icon>
+          Anterior
+        </ion-button>
+        <ion-button class="principal" shape="round" size="large" (click)="continuar()">
+          {{ siguiente ? 'Siguiente' : 'Ir a la evaluación' }}
+          <ion-icon slot="end" name="arrow-forward"></ion-icon>
+        </ion-button>
+      </div>
+    </ion-toolbar>
+  </ion-footer>
+}

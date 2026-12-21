@@ -1,0 +1,237 @@
+ion-progress-bar {
+  --progress-background: var(--ion-color-secondary);
+  height: 4px;
+  border-radius: 0;
+}
+
+.contador {
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.65;
+}
+
+.pregunta h2 {
+  margin: 6px 0 20px;
+  font-size: 1.45rem;
+  line-height: 1.3;
+}
+
+.opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  font: inherit;
+  text-align: left;
+  color: var(--ion-text-color);
+  background: var(--ion-card-background, #fff);
+  box-shadow: 0 4px 14px rgba(20, 30, 60, 0.08);
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 1;
+    cursor: default;
+  }
+
+  .letra {
+    flex: 0 0 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-weight: 700;
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 14%, transparent);
+  }
+
+  .texto {
+    flex: 1;
+    line-height: 1.35;
+  }
+
+  ion-icon {
+    font-size: 26px;
+  }
+
+  &.sel {
+    border-color: var(--c);
+    background: color-mix(in srgb, var(--c) 9%, var(--ion-card-background, #fff));
+  }
+
+  &.ok {
+    border-color: var(--ion-color-success);
+    background: rgba(var(--ion-color-success-rgb), 0.14);
+    animation: salto 360ms ease;
+
+    ion-icon {
+      color: var(--ion-color-success);
+    }
+  }
+
+  &.mal {
+    border-color: var(--ion-color-danger);
+    background: rgba(var(--ion-color-danger-rgb), 0.12);
+    animation: sacudir 360ms ease;
+
+    ion-icon {
+      color: var(--ion-color-danger);
+    }
+  }
+}
+
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-weight: 600;
+
+  ion-icon {
+    font-size: 22px;
+    flex: 0 0 auto;
+  }
+
+  &.bien {
+    color: var(--ion-color-success-shade);
+    background: rgba(var(--ion-color-success-rgb), 0.14);
+  }
+
+  &.error {
+    color: var(--ion-color-danger-shade);
+    background: rgba(var(--ion-color-danger-rgb), 0.12);
+  }
+}
+
+.resultado {
+  --fondo: var(--ion-background-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 24px;
+  text-align: center;
+
+  .gran {
+    font-size: 2.2rem;
+    color: var(--ion-text-color);
+  }
+
+  small {
+    opacity: 0.65;
+  }
+
+  h2 {
+    margin: 14px 0 6px;
+    font-size: 1.6rem;
+  }
+
+  p {
+    margin: 0 0 24px;
+    max-width: 30ch;
+    line-height: 1.5;
+    opacity: 0.8;
+  }
+
+  ion-button {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+}
+
+@keyframes salto {
+  40% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes sacudir {
+  20%, 60% {
+    transform: translateX(-6px);
+  }
+  40%, 80% {
+    transform: translateX(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opcion.ok,
+  .opcion.mal {
+    animation: none;
+  }
+}
+
+.xp-ganado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #b7791f;
+  background: rgba(242, 177, 52, 0.25);
+}
+
+.confeti {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+
+  span {
+    position: absolute;
+    top: -16px;
+    left: calc(var(--x) * 1%);
+    width: 9px;
+    height: 16px;
+    border-radius: 2px;
+    animation: caer 2400ms ease-in var(--d) both;
+  }
+}
+
+@keyframes caer {
+  to {
+    transform: translateY(105vh) rotate(540deg);
+    opacity: 0.9;
+  }
+}
+
+.aviso-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  span {
+    font-weight: 400;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+}
+
+.xp-ganado.nivel {
+  margin-top: 8px;
+  color: #7048e8;
+  background: rgba(112, 72, 232, 0.2);
+}
+
+.nota-reto {
+  margin-top: -12px;
+  font-size: 0.85rem;
+  opacity: 0.6;
+}

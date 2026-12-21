@@ -1,0 +1,104 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Progreso</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Progreso</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="contenedor">
+    <ion-card class="resumen entra">
+      <app-anillo [valor]="avance()" [tamano]="120" color="#1a9e8f">
+        <strong class="gran">{{ avance() * 100 | number: '1.0-0' }}%</strong>
+      </app-anillo>
+      <div class="resumen-texto">
+        <h2>{{ progreso.totalCompletadas() }} de {{ totalLecciones }}</h2>
+        <p>lecciones completadas</p>
+      </div>
+    </ion-card>
+
+    <div class="stats">
+      <div class="stat entra" style="--i: 1">
+        <ion-icon name="star" style="color: #7048e8"></ion-icon>
+        <strong>{{ progreso.xp() }}</strong>
+        <span>XP total</span>
+      </div>
+      <div class="stat entra" style="--i: 2">
+        <ion-icon name="trending-up-outline" style="color: #0c8599"></ion-icon>
+        <strong>{{ progreso.nivel() }}</strong>
+        <span>{{ progreso.tituloNivel() }}</span>
+      </div>
+      <div class="stat entra" style="--i: 3">
+        <ion-icon name="flame" style="color: #f76707"></ion-icon>
+        <strong>{{ progreso.racha() }}</strong>
+        <span>Días de racha</span>
+      </div>
+      <div class="stat entra" style="--i: 4">
+        <ion-icon name="albums-outline" style="color: #d6336c"></ion-icon>
+        <strong>{{ progreso.totalTarjetasConocidas() }}</strong>
+        <span>Tarjetas sabidas</span>
+      </div>
+    </div>
+
+    <h3 class="seccion">Tu semana</h3>
+    @let maximo = maximoSemana();
+    <ion-card class="semana entra" style="--i: 5">
+      <div class="barras">
+        @for (d of progreso.actividadSemana(); track $index; let i = $index) {
+          <div class="col" [class.hoy]="d.hoy">
+            <span class="valor">{{ d.n > 0 ? d.n : '' }}</span>
+            <div class="pilar">
+              <span [style.height.%]="altura(d.n, maximo)" [style.--i]="i"></span>
+            </div>
+            <small>{{ d.dia }}</small>
+          </div>
+        }
+      </div>
+      <p class="leyenda">Actividades completadas por día (lecciones y evaluaciones).</p>
+    </ion-card>
+
+    <h3 class="seccion">Por curso</h3>
+    @for (curso of cursos; track curso.id; let i = $index) {
+      <ion-card class="fila-curso entra" [style.--c]="curso.color" [style.--i]="i + 1">
+        <div class="cabeza">
+          <div class="icono-curso"><ion-icon [name]="curso.icono"></ion-icon></div>
+          <div class="datos">
+            <h4>{{ curso.titulo }}</h4>
+            <p>
+              @if (progreso.mejorPuntaje(curso.id) !== null) {
+                Mejor puntaje: {{ progreso.mejorPuntaje(curso.id) }} de {{ curso.preguntas.length }}
+              } @else {
+                Evaluación pendiente
+              }
+            </p>
+          </div>
+          <span class="porc">{{ progreso.porcentaje(curso) * 100 | number: '1.0-0' }}%</span>
+        </div>
+        <ion-progress-bar [value]="progreso.porcentaje(curso)"></ion-progress-bar>
+      </ion-card>
+    }
+
+    <h3 class="seccion">Logros</h3>
+    <div class="logros">
+      @for (logro of logros(); track logro.titulo; let i = $index) {
+        <ion-card class="logro entra" [class.bloqueado]="!logro.logrado" [style.--i]="i + 1">
+          <div class="medalla">
+            <ion-icon [name]="logro.logrado ? logro.icono : 'lock-closed-outline'"></ion-icon>
+          </div>
+          <h4>{{ logro.titulo }}</h4>
+          <p>{{ logro.detalle }}</p>
+        </ion-card>
+      }
+    </div>
+
+    <ion-button class="borrar" expand="block" shape="round" fill="outline" color="danger" (click)="confirmarReinicio()">
+      <ion-icon slot="start" name="trash-outline"></ion-icon>
+      Borrar progreso
+    </ion-button>
+  </div>
+</ion-content>

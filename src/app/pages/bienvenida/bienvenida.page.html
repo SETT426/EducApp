@@ -1,0 +1,90 @@
+<ion-content [fullscreen]="true" class="fondo">
+  <div class="blob uno"></div>
+  <div class="blob dos"></div>
+  <div class="blob tres"></div>
+
+  <main class="escena">
+    <div class="logo"><ion-icon name="school-outline"></ion-icon></div>
+
+    @for (p of [paso()]; track p) {
+      <section class="paso">
+        @switch (p) {
+          @case (0) {
+            <h1>Bienvenido a EducApp</h1>
+            <p class="lead">Aprende a tu ritmo con lecciones cortas, tarjetas de estudio y retos diarios.</p>
+            <ul class="ventajas">
+              @for (v of ventajas; track v.texto; let i = $index) {
+                <li class="entra" [style.--i]="i + 1">
+                  <span><ion-icon [name]="v.icono"></ion-icon></span>
+                  {{ v.texto }}
+                </li>
+              }
+            </ul>
+          }
+          @case (1) {
+            <h1>¿Cómo te llamas?</h1>
+            <p class="lead">Así te saludaremos cada vez que entres.</p>
+            <div class="avatar grande entra" [style.background]="perfil.gradiente()">{{ perfil.inicial() }}</div>
+            <ion-input
+              class="campo entra"
+              style="--i: 1"
+              aria-label="Tu nombre"
+              placeholder="Escribe tu nombre"
+              maxlength="20"
+              [value]="perfil.nombre()"
+              (ionInput)="cambiarNombre($event.detail.value)"
+            ></ion-input>
+          }
+          @case (2) {
+            <h1>Elige tu meta diaria</h1>
+            <p class="lead">¿Cuántas lecciones quieres completar por día?</p>
+            <div class="metas">
+              @for (m of metas; track m; let i = $index) {
+                <button
+                  type="button"
+                  class="meta entra"
+                  [style.--i]="i"
+                  [class.activa]="perfil.metaDiaria() === m"
+                  (click)="perfil.metaDiaria.set(m)"
+                >
+                  <strong>{{ m }}</strong>
+                  <span>{{ m === 1 ? 'lección' : 'lecciones' }}</span>
+                </button>
+              }
+            </div>
+            <p class="sub">Color de tu avatar</p>
+            <div class="colores">
+              @for (fondo of avatares; track $index; let i = $index) {
+                <button
+                  type="button"
+                  class="color"
+                  [class.activo]="perfil.avatar() === i"
+                  [style.background]="fondo"
+                  [attr.aria-label]="'Avatar ' + (i + 1)"
+                  (click)="perfil.avatar.set(i)"
+                ></button>
+              }
+            </div>
+          }
+        }
+      </section>
+    }
+  </main>
+</ion-content>
+
+<footer class="pie-bienvenida">
+  <div class="puntos">
+    @for (p of pasos; track p) {
+      <span [class.activo]="paso() === p"></span>
+    }
+  </div>
+  <div class="botones">
+    @if (paso() > 0) {
+      <ion-button fill="clear" color="light" shape="round" (click)="atras()">Atrás</ion-button>
+    }
+    <ion-button class="grande" shape="round" size="large" color="secondary" [disabled]="!puedeSeguir()" (click)="siguiente()">
+      {{ paso() === 2 ? 'Empezar' : 'Continuar' }}
+      <ion-icon slot="end" name="arrow-forward"></ion-icon>
+    </ion-button>
+  </div>
+</footer>

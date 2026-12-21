@@ -1,0 +1,78 @@
+.encabezado {
+  margin-bottom: 14px;
+
+  ion-chip {
+    margin-inline-start: 0;
+  }
+
+  h2 {
+    margin: 6px 0 0;
+    font-size: 1.6rem;
+  }
+}
+
+.bloque {
+  padding: 18px 20px;
+  border-left: 5px solid var(--c);
+
+  p {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ion-text-color);
+  }
+}
+
+ion-progress-bar {
+  --progress-background: var(--ion-color-secondary);
+  height: 4px;
+  border-radius: 0;
+}
+
+.principal {
+  flex: 1.6;
+}
+
+.nota {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+
+  h4 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+    color: var(--ion-text-color);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    opacity: 0.85;
+  }
+
+  &.clave {
+    background: linear-gradient(135deg, rgba(242, 177, 52, 0.2), rgba(247, 103, 7, 0.1));
+  }
+
+  &.dato {
+    background: linear-gradient(135deg, rgba(112, 72, 232, 0.14), rgba(58, 86, 165, 0.1));
+  }
+}
+
+.nota-icono {
+  flex: 0 0 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 22px;
+  color: #b7791f;
+  background: rgba(242, 177, 52, 0.3);
+}
+
+.dato .nota-icono {
+  color: #7048e8;
+  background: rgba(112, 72, 232, 0.2);
+}

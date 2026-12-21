@@ -1,0 +1,128 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/cursos" text="Cursos"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ curso?.titulo ?? 'Curso' }}</ion-title>
+    @if (curso) {
+      <ion-buttons slot="end">
+        <ion-button (click)="alternarFavorito()">
+          <ion-icon slot="icon-only" color="danger" [name]="progreso.esFavorito(curso.id) ? 'heart' : 'heart-outline'"></ion-icon>
+        </ion-button>
+        <ion-button (click)="opciones()">
+          <ion-icon slot="icon-only" name="ellipsis-horizontal"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (curso) {
+    <div class="contenedor" [style.--c]="curso.color">
+      <section class="portada entra">
+        <div class="icono-grande"><ion-icon [name]="curso.icono"></ion-icon></div>
+        <h2>{{ curso.titulo }}</h2>
+        <p>{{ curso.descripcion }}</p>
+        <div class="datos">
+          <ion-chip>
+            <ion-icon name="ribbon-outline"></ion-icon>
+            <ion-label>{{ curso.nivel }}</ion-label>
+          </ion-chip>
+          <ion-chip>
+            <ion-icon name="book-outline"></ion-icon>
+            <ion-label>{{ curso.lecciones.length }} lecciones</ion-label>
+          </ion-chip>
+          <ion-chip>
+            <ion-icon name="time-outline"></ion-icon>
+            <ion-label>{{ minutos }} min</ion-label>
+          </ion-chip>
+          <ion-chip>
+            <ion-icon name="help-circle-outline"></ion-icon>
+            <ion-label>{{ curso.preguntas.length }} preguntas</ion-label>
+          </ion-chip>
+        </div>
+        <div class="avance">
+          <ion-progress-bar [value]="progreso.porcentaje(curso)"></ion-progress-bar>
+          <span>{{ progreso.porcentaje(curso) * 100 | number: '1.0-0' }}%</span>
+        </div>
+      </section>
+
+      <h3 class="seccion">Lecciones</h3>
+      @for (leccion of curso.lecciones; track leccion.id; let i = $index) {
+        <ion-card class="leccion entra" button [style.--i]="i + 1" [routerLink]="['/leccion', curso.id, leccion.id]">
+          <div class="fila">
+            <span class="numero" [class.hecha]="progreso.leccionCompletada(curso.id, leccion.id)">
+              @if (progreso.leccionCompletada(curso.id, leccion.id)) {
+                <ion-icon name="checkmark-circle"></ion-icon>
+              } @else {
+                {{ i + 1 }}
+              }
+            </span>
+            <div class="datos-leccion">
+              <h4>{{ leccion.titulo }}</h4>
+              <p>{{ leccion.minutos }} min de lectura</p>
+            </div>
+            <ion-icon class="flecha" name="chevron-forward-outline"></ion-icon>
+          </div>
+        </ion-card>
+      }
+
+      <h3 class="seccion">Practica</h3>
+      <ion-card class="leccion entra" button [style.--i]="curso.lecciones.length + 1" (click)="irATarjetas()">
+        <div class="fila">
+          <span class="numero tarjetas"><ion-icon name="albums-outline"></ion-icon></span>
+          <div class="datos-leccion">
+            <h4>Tarjetas de estudio</h4>
+            <p>Sabes {{ progreso.tarjetasConocidas(curso.id).length }} de {{ totalTarjetas }} tarjetas</p>
+          </div>
+          <ion-icon class="flecha" name="chevron-forward-outline"></ion-icon>
+        </div>
+      </ion-card>
+
+      <ion-card class="leccion entra" button [style.--i]="curso.lecciones.length + 2" [routerLink]="['/quiz', curso.id]">
+        <div class="fila">
+          <span class="numero trofeo"><ion-icon name="trophy-outline"></ion-icon></span>
+          <div class="datos-leccion">
+            <h4>Pon a prueba lo aprendido</h4>
+            <p>
+              @if (progreso.mejorPuntaje(curso.id) !== null) {
+                Mejor puntaje: {{ progreso.mejorPuntaje(curso.id) }} de {{ curso.preguntas.length }}
+              } @else {
+                {{ curso.preguntas.length }} preguntas con corrección inmediata
+              }
+            </p>
+          </div>
+          <ion-icon class="flecha" name="chevron-forward-outline"></ion-icon>
+        </div>
+      </ion-card>
+
+      <h3 class="seccion">Glosario</h3>
+      <ion-list [inset]="true" class="glosario">
+        <ion-accordion-group>
+          @for (t of curso.glosario; track t.termino) {
+            <ion-accordion [value]="t.termino">
+              <ion-item slot="header" lines="full">
+                <ion-label>{{ t.termino }}</ion-label>
+              </ion-item>
+              <div class="contenido" slot="content">{{ t.definicion }}</div>
+            </ion-accordion>
+          }
+        </ion-accordion-group>
+      </ion-list>
+    </div>
+  }
+</ion-content>
+
+@if (curso) {
+  <ion-footer class="ion-no-border">
+    <ion-toolbar>
+      <div class="pie">
+        <ion-button expand="block" shape="round" size="large" (click)="empezar()">
+          {{ etiqueta() }}
+          <ion-icon slot="end" name="arrow-forward"></ion-icon>
+        </ion-button>
+      </div>
+    </ion-toolbar>
+  </ion-footer>
+}

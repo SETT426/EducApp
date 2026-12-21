@@ -1,0 +1,246 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  background: #0f1830;
+}
+
+.fondo {
+  --background: linear-gradient(160deg, #1d2b4f 0%, #3a56a5 55%, #7048e8 100%);
+  flex: 1;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  animation: flotar 7s ease-in-out infinite;
+
+  &.uno {
+    top: -60px;
+    right: -50px;
+    width: 220px;
+    height: 220px;
+    background: rgba(242, 177, 52, 0.28);
+  }
+
+  &.dos {
+    bottom: 120px;
+    left: -70px;
+    width: 200px;
+    height: 200px;
+    background: rgba(214, 51, 108, 0.25);
+    animation-delay: 1.5s;
+  }
+
+  &.tres {
+    top: 45%;
+    right: -30px;
+    width: 120px;
+    height: 120px;
+    background: rgba(12, 133, 153, 0.35);
+    animation-delay: 3s;
+  }
+}
+
+.escena {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100%;
+  padding: 56px 28px 24px;
+  text-align: center;
+  color: #fff;
+}
+
+.logo {
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 28px;
+  border-radius: 26px;
+  font-size: 46px;
+  color: var(--ion-color-secondary);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+  animation: flotar 5s ease-in-out infinite;
+}
+
+.paso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  animation: entrar 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  h1 {
+    margin: 0 0 10px;
+    color: #fff;
+    font-size: 1.9rem;
+    line-height: 1.15;
+  }
+}
+
+.lead {
+  margin: 0 0 24px;
+  max-width: 30ch;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  opacity: 0.88;
+}
+
+.sub {
+  margin: 26px 0 12px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.ventajas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    font-weight: 600;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+  }
+
+  span {
+    flex: 0 0 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 20px;
+    color: #1d2b4f;
+    background: var(--ion-color-secondary);
+  }
+}
+
+.avatar.grande {
+  width: 88px;
+  height: 88px;
+  margin-bottom: 20px;
+  font-size: 2.3rem;
+}
+
+.campo {
+  width: 100%;
+  --background: rgba(255, 255, 255, 0.16);
+  --color: #fff;
+  --placeholder-color: rgba(255, 255, 255, 0.65);
+  --padding-start: 18px;
+  --padding-end: 18px;
+  min-height: 54px;
+  border-radius: 16px;
+  font-size: 1.1rem;
+  text-align: left;
+}
+
+.metas {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 18px 8px;
+  border: 2px solid transparent;
+  border-radius: 20px;
+  font: inherit;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+
+  strong {
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  span {
+    font-size: 0.85rem;
+    opacity: 0.85;
+  }
+
+  &.activa {
+    border-color: var(--ion-color-secondary);
+    background: rgba(242, 177, 52, 0.25);
+    transform: scale(1.05);
+  }
+}
+
+.colores {
+  display: flex;
+  gap: 12px;
+}
+
+.color {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 160ms ease;
+
+  &.activo {
+    border-color: #fff;
+    transform: scale(1.15);
+  }
+}
+
+.pie-bienvenida {
+  position: relative;
+  z-index: 2;
+  padding: 12px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+  background: #3a56a5;
+  background: linear-gradient(180deg, rgba(112, 72, 232, 0.9), #6a47d8);
+}
+
+.puntos {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+
+  span {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.4);
+    transition: width 260ms ease, background 260ms ease;
+
+    &.activo {
+      width: 26px;
+      background: #fff;
+    }
+  }
+}
+
+.botones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .grande {
+    flex: 1;
+  }
+}

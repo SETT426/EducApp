@@ -1,0 +1,116 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="atras" text="Atrás"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ esReto ? 'Reto del día' : 'Evaluación' }}</ion-title>
+  </ion-toolbar>
+  @if (curso && !terminado()) {
+    <ion-progress-bar [value]="avance()"></ion-progress-bar>
+  }
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (curso) {
+    <div class="contenedor" [style.--c]="curso.color">
+      @if (!terminado()) {
+        @for (p of actual(); track indice()) {
+          <section class="pregunta entra">
+            <span class="contador">Pregunta {{ indice() + 1 }} de {{ total }}</span>
+            <h2>{{ p.texto }}</h2>
+
+            <div class="opciones">
+              @for (opcion of p.opciones; track $index; let j = $index) {
+                <button
+                  type="button"
+                  class="opcion entra"
+                  [style.--i]="j + 1"
+                  [class.sel]="seleccion() === j && !comprobada()"
+                  [class.ok]="comprobada() && j === p.correcta"
+                  [class.mal]="comprobada() && seleccion() === j && j !== p.correcta"
+                  [disabled]="comprobada()"
+                  (click)="elegir(j)"
+                >
+                  <span class="letra">{{ letras[j] }}</span>
+                  <span class="texto">{{ opcion }}</span>
+                  @if (comprobada() && j === p.correcta) {
+                    <ion-icon name="checkmark-circle"></ion-icon>
+                  } @else if (comprobada() && seleccion() === j) {
+                    <ion-icon name="close-circle"></ion-icon>
+                  }
+                </button>
+              }
+            </div>
+
+            @if (comprobada()) {
+              <div class="aviso" [class.bien]="acerto()" [class.error]="!acerto()">
+                <ion-icon [name]="acerto() ? 'sparkles-outline' : 'information-circle-outline'"></ion-icon>
+                <div class="aviso-texto">
+                  <strong>{{ acerto() ? '¡Correcto!' : 'No era esa. La respuesta correcta es la ' + letras[p.correcta] + '.' }}</strong>
+                  <span>{{ p.explicacion }}</span>
+                </div>
+              </div>
+            }
+          </section>
+        }
+      } @else {
+        @if (porcentaje() === 1) {
+          <div class="confeti" aria-hidden="true">
+            @for (c of confeti; track $index) {
+              <span [style.--x]="c.x" [style.--d]="c.d + 'ms'" [style.background]="c.color"></span>
+            }
+          </div>
+        }
+        <section class="resultado entra">
+          <app-anillo [valor]="porcentaje()" [tamano]="170" [color]="curso.color">
+            <strong class="gran">{{ aciertos() }}/{{ total }}</strong>
+            <small>correctas</small>
+          </app-anillo>
+          @if (xpGanado() > 0) {
+            <span class="xp-ganado"><ion-icon name="star"></ion-icon>+{{ xpGanado() }} XP</span>
+          }
+          @if (subioNivel()) {
+            <span class="xp-ganado nivel"><ion-icon name="trophy-outline"></ion-icon>¡Subiste al nivel {{ progreso.nivel() }}!</span>
+          }
+          <h2>{{ titulo() }}</h2>
+          <p>{{ mensaje() }}</p>
+          @if (esReto && xpGanado() === 0) {
+            <p class="nota-reto">Los XP del reto se ganan una sola vez al día.</p>
+          }
+
+          <ion-button expand="block" shape="round" size="large" (click)="reintentar()">
+            <ion-icon slot="start" name="refresh-outline"></ion-icon>
+            Intentar de nuevo
+          </ion-button>
+          <ion-button expand="block" shape="round" size="large" fill="outline" (click)="volver()">
+            {{ esReto ? 'Volver al inicio' : 'Volver al curso' }}
+          </ion-button>
+        </section>
+      }
+    </div>
+  } @else {
+    <div class="vacio">
+      <ion-icon name="search-outline"></ion-icon>
+      <p>No se encontró la evaluación.</p>
+    </div>
+  }
+</ion-content>
+
+@if (curso && !terminado()) {
+  <ion-footer class="ion-no-border">
+    <ion-toolbar>
+      <div class="pie">
+        @if (!comprobada()) {
+          <ion-button expand="block" shape="round" size="large" [disabled]="seleccion() === null" (click)="comprobar()">
+            Comprobar
+          </ion-button>
+        } @else {
+          <ion-button expand="block" shape="round" size="large" (click)="siguiente()">
+            {{ esUltima() ? 'Ver resultado' : 'Siguiente' }}
+            <ion-icon slot="end" name="arrow-forward"></ion-icon>
+          </ion-button>
+        }
+      </div>
+    </ion-toolbar>
+  </ion-footer>
+}

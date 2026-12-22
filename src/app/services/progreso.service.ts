@@ -13,6 +13,7 @@ interface Estado {
   actividad: Record<string, number>;
   ultimoReto: string | null;
   retos: number;
+  ultimaLeccion?: { cursoId: string; leccionId: string } | null;
 }
 
 const CLAVE = 'educapp-progreso';
@@ -48,6 +49,14 @@ export class ProgresoService {
   private readonly estado = signal<Estado>(this.cargar());
 
   // ---------- Lecciones ----------
+  guardarUltimaLeccion(cursoId: string, leccionId: string): void {
+    this.guardar({ ...this.estado(), ultimaLeccion: { cursoId, leccionId } });
+  }
+
+  ultimaLeccion(): { cursoId: string; leccionId: string } | null {
+    return this.estado().ultimaLeccion ?? null;
+  }
+
   leccionCompletada(cursoId: string, leccionId: string): boolean {
     return (this.estado().lecciones[cursoId] ?? []).includes(leccionId);
   }

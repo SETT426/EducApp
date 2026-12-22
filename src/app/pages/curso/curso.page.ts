@@ -47,6 +47,10 @@ export class CursoPage {
     }
   }
 
+  irASimulacro(): void {
+    if (this.curso) this.nav.navigateForward(['/simulacro', this.curso.id]);
+  }
+
   irATarjetas(): void {
     if (this.curso) this.nav.navigateForward(['/tarjetas', this.curso.id]);
   }

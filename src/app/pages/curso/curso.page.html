@@ -80,7 +80,18 @@
         </div>
       </ion-card>
 
-      <ion-card class="leccion entra" button [style.--i]="curso.lecciones.length + 2" [routerLink]="['/quiz', curso.id]">
+      <ion-card class="leccion entra" button [style.--i]="curso.lecciones.length + 2" (click)="irASimulacro()">
+        <div class="fila">
+          <span class="numero trofeo"><ion-icon name="timer-outline"></ion-icon></span>
+          <div class="datos-leccion">
+            <h4>Simulacro cronometrado</h4>
+            <p>{{ curso.preguntas.length }} preguntas · 1 minuto por pregunta · sin XP</p>
+          </div>
+          <ion-icon class="flecha" name="chevron-forward-outline"></ion-icon>
+        </div>
+      </ion-card>
+
+      <ion-card class="leccion entra" button [style.--i]="curso.lecciones.length + 3" [routerLink]="['/quiz', curso.id]">
         <div class="fila">
           <span class="numero trofeo"><ion-icon name="trophy-outline"></ion-icon></span>
           <div class="datos-leccion">

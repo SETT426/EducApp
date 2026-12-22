@@ -212,3 +212,14 @@ El código se encuentra disponible públicamente para revisión académica y con
 ---
 
 **Repositorio:** https://github.com/SETT426/educapp
+
+
+## Mejoras de aprendizaje
+
+- **Buscador de cursos y lecciones:** encuentra cursos y lecciones por texto, sin distinguir mayúsculas ni tildes, y abre directamente la lección elegida.
+- **Continuar donde me quedé:** se conserva la última lección abierta dentro de la clave de progreso existente.
+- **Simulacro cronometrado:** utiliza las preguntas del curso, asigna un minuto a cada pregunta, presenta la calificación sobre 10 y explica los errores al finalizar. No modifica los XP.
+- **Notas por lección:** los apuntes se guardan automáticamente en el almacenamiento local del dispositivo, separados por curso y lección.
+- **Interfaz adaptable:** tarjetas y controles coherentes, estilos compatibles con los colores de Ionic y ajustes para pantallas estrechas. La opción de desactivar animaciones se respeta globalmente.
+
+Las nuevas notas utilizan la clave local `educapp-notas-v1`. Se mantienen las claves existentes `educapp-progreso`, `educapp-perfil` y `educapp-tema-v2`.

@@ -31,5 +31,6 @@ export const routes: Routes = [
   },
   { path: 'tarjetas/:id', loadComponent: () => import('./pages/tarjetas/tarjetas.page').then((m) => m.TarjetasPage) },
   { path: 'quiz/:id', loadComponent: () => import('./pages/quiz/quiz.page').then((m) => m.QuizPage) },
+  { path: 'simulacro/:id', loadComponent: () => import('./pages/simulacro/simulacro.page').then((m) => m.SimulacroPage) },
   { path: '**', redirectTo: 'tabs/cursos' },
 ];

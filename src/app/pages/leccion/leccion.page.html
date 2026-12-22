@@ -41,6 +41,14 @@
         </div>
       </ion-card>
 
+      <ion-card class="nota-personal entra">
+        <h4>Mis notas</h4>
+        <p>Escribe tus ideas o recordatorios. Se guardan automáticamente en este dispositivo.</p>
+        <ion-textarea [value]="nota" (ionInput)="guardarNota($event.detail.value ?? '')"
+          placeholder="Escribe aquí tus apuntes…" [autoGrow]="true" rows="4"
+          aria-label="Notas personales de la lección"></ion-textarea>
+      </ion-card>
+
       @if (leccion.dato) {
         <ion-card class="nota dato entra" [style.--i]="leccion.contenido.length + 2">
           <div class="nota-icono"><ion-icon name="sparkles-outline"></ion-icon></div>

@@ -1,136 +1,109 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>Ajustes</ion-title>
-  </ion-toolbar>
+  <ion-toolbar><ion-title>Ajustes</ion-title></ion-toolbar>
 </ion-header>
-
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Ajustes</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
   <div class="contenedor">
+    <div class="encabezado-ajustes">
+      <span class="eyebrow">TU ESPACIO, TU ESTILO</span>
+      <h1>Personaliza EducApp</h1>
+      <p>Cambia los colores de toda la aplicación y crea una experiencia a tu gusto.</p>
+    </div>
+
     <ion-card class="perfil entra">
       <div class="avatar grande" [style.background]="perfil.gradiente()">{{ perfil.inicial() }}</div>
       <h2>{{ perfil.nombre() || 'Tu perfil' }}</h2>
-      <p>Elige tu nombre y el color de tu avatar.</p>
+      <p>Tu espacio de aprendizaje.</p>
       <div class="colores">
         @for (fondo of avatares; track $index; let i = $index) {
-          <button
-            type="button"
-            class="color"
-            [class.activo]="perfil.avatar() === i"
-            [style.background]="fondo"
-            [attr.aria-label]="'Avatar ' + (i + 1)"
-            (click)="perfil.avatar.set(i)"
-          ></button>
+          <button type="button" class="color" [class.activo]="perfil.avatar() === i"
+            [style.background]="fondo" [attr.aria-label]="'Avatar ' + (i + 1)"
+            (click)="perfil.avatar.set(i)"></button>
         }
       </div>
     </ion-card>
-  </div>
 
-  <ion-list [inset]="true" class="entra" style="--i: 1">
-    <ion-list-header>
-      <ion-label>Perfil</ion-label>
-    </ion-list-header>
-    <ion-item>
-      <ion-input
-        label="Tu nombre"
-        labelPlacement="stacked"
-        placeholder="Escribe tu nombre"
-        maxlength="20"
-        [value]="perfil.nombre()"
-        (ionInput)="cambiarNombre($event.detail.value)"
-      ></ion-input>
-    </ion-item>
-    <ion-item lines="none">
-      <ion-range
-        label="Meta diaria"
-        labelPlacement="stacked"
-        [min]="1"
-        [max]="3"
-        [step]="1"
-        [snaps]="true"
-        [pin]="true"
-        [value]="perfil.metaDiaria()"
-        (ionChange)="perfil.cambiarMeta($event.detail.value)"
-      >
-        <ion-note slot="end">{{ perfil.metaDiaria() }} {{ perfil.metaDiaria() === 1 ? 'lección' : 'lecciones' }}</ion-note>
-      </ion-range>
-    </ion-item>
-  </ion-list>
-
-  <ion-list [inset]="true" class="entra" style="--i: 2">
-    <ion-list-header>
-      <ion-label>Apariencia</ion-label>
-    </ion-list-header>
-    <ion-item>
-      <ion-icon slot="start" [name]="tema.oscuro() ? 'moon-outline' : 'sunny-outline'"></ion-icon>
-      <ion-toggle [checked]="tema.oscuro()" (ionChange)="tema.alternar($event.detail.checked)">Modo oscuro</ion-toggle>
-    </ion-item>
-    <ion-item lines="none">
-      <ion-icon slot="start" name="sparkles-outline"></ion-icon>
-      <ion-toggle [checked]="perfil.animaciones()" (ionChange)="perfil.animaciones.set($event.detail.checked)">Animaciones</ion-toggle>
-    </ion-item>
-  </ion-list>
-
-  <ion-list [inset]="true" class="entra" style="--i: 3">
-    <ion-item lines="none" button detail="true" (click)="repetirBienvenida()">
-      <ion-icon slot="start" name="rocket-outline"></ion-icon>
-      <ion-label>Ver la bienvenida otra vez</ion-label>
-    </ion-item>
-  </ion-list>
-
-  <ion-list [inset]="true" class="entra" style="--i: 4">
-    <ion-list-header>
-      <ion-label>Ayuda</ion-label>
-    </ion-list-header>
-    <ion-accordion-group>
-      <ion-accordion value="xp">
-        <ion-item slot="header">
-          <ion-icon slot="start" name="star"></ion-icon>
-          <ion-label>¿Cómo gano XP y subo de nivel?</ion-label>
-        </ion-item>
-        <div class="contenido" slot="content">
-          Cada lección nueva suma 10 XP y cada respuesta correcta mejorada en una evaluación suma 5 XP. El reto del día da hasta 35 XP. Subes de nivel cada 50 XP.
-        </div>
-      </ion-accordion>
-      <ion-accordion value="racha">
-        <ion-item slot="header">
-          <ion-icon slot="start" name="flame"></ion-icon>
-          <ion-label>¿Qué es la racha?</ion-label>
-        </ion-item>
-        <div class="contenido" slot="content">
-          Es la cantidad de días seguidos en los que estudiaste. Si un día no completas nada, la racha vuelve a empezar.
-        </div>
-      </ion-accordion>
-      <ion-accordion value="tarjetas">
-        <ion-item slot="header">
-          <ion-icon slot="start" name="albums-outline"></ion-icon>
-          <ion-label>¿Cómo funcionan las tarjetas?</ion-label>
-        </ion-item>
-        <div class="contenido" slot="content">
-          Toca una tarjeta para ver la respuesta. Luego marca si ya la sabes o si necesitas repasarla.
-        </div>
-      </ion-accordion>
-    </ion-accordion-group>
-  </ion-list>
-
-  <ion-list [inset]="true" class="entra" style="--i: 5">
-    <ion-list-header>
-      <ion-label>Tecnologías</ion-label>
-    </ion-list-header>
-    @for (t of tecnologias; track t.nombre; let ultimo = $last) {
-      <ion-item [lines]="ultimo ? 'none' : 'full'">
-        <ion-label>
-          <h3>{{ t.nombre }}</h3>
-          <p>{{ t.detalle }}</p>
-        </ion-label>
+    <ion-list [inset]="true" class="entra">
+      <ion-list-header><ion-label>Perfil</ion-label></ion-list-header>
+      <ion-item>
+        <ion-input label="Tu nombre" labelPlacement="stacked" placeholder="Escribe tu nombre"
+          maxlength="20" [value]="perfil.nombre()" (ionInput)="cambiarNombre($event.detail.value)"></ion-input>
       </ion-item>
-    }
-  </ion-list>
+      <ion-item lines="none">
+        <ion-range label="Meta diaria" labelPlacement="stacked" [min]="1" [max]="3" [step]="1"
+          [snaps]="true" [pin]="true" [value]="perfil.metaDiaria()"
+          (ionChange)="perfil.cambiarMeta($event.detail.value)">
+          <ion-note slot="end">{{ perfil.metaDiaria() }} {{ perfil.metaDiaria() === 1 ? 'lección' : 'lecciones' }}</ion-note>
+        </ion-range>
+      </ion-item>
+    </ion-list>
 
-  <p class="version">EducApp, versión 2.0.0</p>
+    <section class="personalizador entra">
+      <div class="titulo-seccion"><div><span class="eyebrow">APARIENCIA GLOBAL</span><h2>Tu tema</h2></div>
+        <ion-button fill="clear" size="small" color="medium" (click)="restablecer()">Restablecer</ion-button>
+      </div>
+      <div class="modos">
+        <button type="button" class="modo" [class.activo]="!tema.oscuro()" (click)="tema.alternar(false)">
+          <span class="modo-icono claro"><ion-icon name="sunny-outline"></ion-icon></span><b>Claro</b><small>Fresco y luminoso</small>
+        </button>
+        <button type="button" class="modo" [class.activo]="tema.oscuro()" (click)="tema.alternar(true)">
+          <span class="modo-icono oscuro"><ion-icon name="moon-outline"></ion-icon></span><b>Oscuro</b><small>Profundo y elegante</small>
+        </button>
+      </div>
+
+      <h3>Elige una paleta</h3>
+      <p class="ayuda">El color elegido se aplica a fondos, botones, tarjetas, iconos y navegación.</p>
+      <div class="paletas">
+        @for (p of paletas; track p.nombre) {
+          <button type="button" class="paleta" [class.activa]="tema.paleta().nombre === p.nombre"
+            (click)="elegirPaleta(p)" [attr.aria-label]="'Elegir paleta ' + p.nombre">
+            <span class="mini-app" [style.background]="tema.oscuro() ? p.fondoOscuro : p.fondoClaro">
+              <i [style.background]="p.acento"></i><i [style.background]="p.secundario"></i>
+              <em [style.background]="p.acento"></em>
+            </span>
+            <b>{{ p.nombre }}</b>
+            <span class="muestras"><i [style.background]="p.acento"></i><i [style.background]="p.secundario"></i></span>
+            @if (tema.paleta().nombre === p.nombre) { <ion-icon class="check" name="checkmark-circle"></ion-icon> }
+          </button>
+        }
+      </div>
+
+      <h3>Personaliza tus colores</h3>
+      <div class="selectores">
+        <label class="selector-color"><span><b>Color principal</b><small>Botones, enlaces e iconos</small></span>
+          <input type="color" [value]="tema.paleta().acento" (input)="colorAcento($event)"></label>
+        <label class="selector-color"><span><b>Color secundario</b><small>Detalles y elementos destacados</small></span>
+          <input type="color" [value]="tema.paleta().secundario" (input)="colorSecundario($event)"></label>
+      </div>
+
+      <h3>Vista previa en vivo</h3>
+      <div class="preview" [class.preview-dark]="tema.oscuro()">
+        <div class="preview-top"><span class="preview-dot" [style.background]="tema.paleta().acento"></span><b>EducApp</b><ion-icon name="ellipsis-horizontal"></ion-icon></div>
+        <div class="preview-content"><span class="eyebrow">BIENVENIDO DE NUEVO</span><h4>Continúa aprendiendo</h4>
+          <p>Tu progreso, tus cursos y tus metas en un solo lugar.</p>
+          <div class="preview-progress"><i [style.background]="tema.paleta().acento"></i></div>
+          <div class="preview-actions"><button [style.background]="tema.paleta().acento">Continuar</button><button class="secundario" [style.color]="tema.paleta().acento" [style.borderColor]="tema.paleta().acento">Explorar</button></div>
+        </div>
+      </div>
+    </section>
+
+    <ion-list [inset]="true" class="entra">
+      <ion-list-header><ion-label>Opciones</ion-label></ion-list-header>
+      <ion-item lines="none"><ion-icon slot="start" name="sparkles-outline"></ion-icon>
+        <ion-toggle [checked]="perfil.animaciones()" (ionChange)="perfil.animaciones.set($event.detail.checked)">Animaciones</ion-toggle>
+      </ion-item>
+    </ion-list>
+
+    <ion-list [inset]="true" class="entra">
+      <ion-item lines="none" button detail="true" (click)="repetirBienvenida()">
+        <ion-icon slot="start" name="rocket-outline"></ion-icon><ion-label>Ver la bienvenida otra vez</ion-label>
+      </ion-item>
+    </ion-list>
+    <ion-list [inset]="true" class="entra">
+      <ion-list-header><ion-label>Tecnologías</ion-label></ion-list-header>
+      @for (t of tecnologias; track t.nombre; let ultimo = $last) {
+        <ion-item [lines]="ultimo ? 'none' : 'full'"><ion-label><h3>{{ t.nombre }}</h3><p>{{ t.detalle }}</p></ion-label></ion-item>
+      }
+    </ion-list>
+    <p class="version">EducApp, versión 2.1.0</p>
+  </div>
 </ion-content>

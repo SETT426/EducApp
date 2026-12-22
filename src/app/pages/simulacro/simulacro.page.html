@@ -1,0 +1,38 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button [defaultHref]="curso ? '/curso/' + curso.id : '/tabs/cursos'" text="Atrás"></ion-back-button></ion-buttons>
+    <ion-title>Simulacro</ion-title>
+  </ion-toolbar>
+  @if (curso && !terminado()) { <ion-progress-bar [value]="(indice() + 1) / total"></ion-progress-bar> }
+</ion-header>
+<ion-content [fullscreen]="true">
+  @if (!curso || total === 0) {
+    <div class="vacio"><p>Este curso no tiene preguntas disponibles.</p></div>
+  } @else if (actual(); as pregunta) {
+    @if (!terminado()) {
+      <main class="simulacro-contenedor">
+        <div class="simulacro-meta"><span>Pregunta {{ indice() + 1 }} de {{ total }}</span><strong [class.urgente]="segundos() <= 10"><ion-icon name="timer-outline"></ion-icon> {{ formatoTiempo() }}</strong></div>
+        <h2>{{ pregunta.texto }}</h2><p class="instruccion">Selecciona una respuesta. Verás la revisión al finalizar.</p>
+        <div class="opciones">
+          @for (opcion of pregunta.opciones; track $index; let i = $index) {
+            <button type="button" class="opcion" [class.seleccionada]="seleccion() === i" (click)="elegir(i)"><span>{{ 'ABCDE'[i] }}</span>{{ opcion }}</button>
+          }
+        </div>
+        <ion-button expand="block" shape="round" [disabled]="seleccion() === null" (click)="siguiente()">{{ indice() === total - 1 ? 'Finalizar simulacro' : 'Siguiente pregunta' }}<ion-icon slot="end" name="arrow-forward"></ion-icon></ion-button>
+      </main>
+    }
+  }
+  @if (curso && terminado() && total > 0) {
+    <main class="simulacro-contenedor resultado">
+      <div class="nota-final">{{ nota() | number:'1.1-1' }}/10</div><h2>Resultado del simulacro</h2><p>El simulacro terminó. Esta actividad no suma XP.</p>
+      <h3>Revisión de respuestas</h3>
+      @for (error of errores(); track $index) {
+        <article class="error"><strong>{{ error.pregunta.texto }}</strong>
+          <p>Tu respuesta: {{ error.respuesta === null || error.respuesta === undefined ? 'Sin responder' : error.pregunta.opciones[error.respuesta] }}</p>
+          <p>Correcta: {{ error.pregunta.opciones[error.pregunta.correcta] }}</p><small>{{ error.pregunta.explicacion }}</small>
+        </article>
+      } @empty { <p>¡Excelente! No tuviste errores.</p> }
+      <ion-button expand="block" shape="round" (click)="volver()">Volver al curso</ion-button>
+    </main>
+  }
+</ion-content>

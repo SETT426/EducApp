@@ -8,8 +8,8 @@
 <ion-content [fullscreen]="true">
   @if (!curso || total === 0) {
     <div class="vacio"><p>Este curso no tiene preguntas disponibles.</p></div>
-  } @else if (actual(); as pregunta) {
-    @if (!terminado()) {
+  } @else {
+    @if (!terminado() && actual(); as pregunta) {
       <main class="simulacro-contenedor">
         <div class="simulacro-meta"><span>Pregunta {{ indice() + 1 }} de {{ total }}</span><strong [class.urgente]="segundos() <= 10"><ion-icon name="timer-outline"></ion-icon> {{ formatoTiempo() }}</strong></div>
         <h2>{{ pregunta.texto }}</h2><p class="instruccion">Selecciona una respuesta. Verás la revisión al finalizar.</p>

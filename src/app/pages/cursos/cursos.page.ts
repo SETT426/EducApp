@@ -12,6 +12,8 @@ import { PerfilService } from '../../services/perfil.service';
 import { ProgresoService } from '../../services/progreso.service';
 import { AnilloComponent } from '../../shared/anillo.component';
 
+function normalizar(texto: string): string { return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+
 type Filtro = 'todos' | 'favoritos' | 'curso' | 'listos';
 
 const CONSEJOS = [
@@ -48,11 +50,11 @@ export class CursosPage {
   readonly filtro = signal<Filtro>('todos');
 
   readonly visibles = computed(() => {
-    const texto = this.busqueda().trim().toLowerCase();
+    const texto = normalizar(this.busqueda().trim());
     const filtro = this.filtro();
     return this.cursos.filter((curso) => {
       const coincide =
-        !texto || curso.titulo.toLowerCase().includes(texto) || curso.descripcion.toLowerCase().includes(texto);
+        !texto || normalizar(curso.titulo).includes(texto) || normalizar(curso.descripcion).includes(texto) || curso.lecciones.some((leccion) => normalizar(leccion.titulo).includes(texto));
       const avance = this.progreso.porcentaje(curso);
       const estado =
         filtro === 'todos' ||
@@ -61,6 +63,15 @@ export class CursosPage {
         (filtro === 'listos' && avance === 1);
       return coincide && estado;
     });
+  });
+
+
+  readonly resultadoLecciones = computed(() => {
+    const texto = normalizar(this.busqueda().trim());
+    if (!texto) return [];
+    return this.cursos.flatMap((curso) => curso.lecciones
+      .filter((leccion) => normalizar(leccion.titulo).includes(texto) || normalizar(curso.titulo).includes(texto))
+      .map((leccion) => ({ curso, leccion })));
   });
 
   readonly acciones = [

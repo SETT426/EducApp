@@ -101,7 +101,24 @@
     </div>
 
     <h3 class="seccion">Mis cursos</h3>
-    <ion-searchbar placeholder="Buscar curso" [debounce]="200" (ionInput)="buscar($event.detail.value)"></ion-searchbar>
+    <ion-searchbar placeholder="Buscar cursos o lecciones" [debounce]="200" (ionInput)="buscar($event.detail.value)"></ion-searchbar>
+
+
+    @if (busqueda().trim()) {
+      <div class="resultados-busqueda">
+        <h4>Lecciones encontradas</h4>
+        @for (resultado of resultadoLecciones(); track resultado.curso.id + resultado.leccion.id) {
+          <button type="button" class="resultado-leccion" (click)="abrirLeccion(resultado.curso.id, resultado.leccion.id)">
+            <ion-icon name="document-text-outline"></ion-icon>
+            <span><strong>{{ resultado.leccion.titulo }}</strong><small>{{ resultado.curso.titulo }}</small></span>
+            <ion-icon name="chevron-forward"></ion-icon>
+          </button>
+        }
+        @if (visibles().length === 0 && resultadoLecciones().length === 0) {
+          <p class="sin-resultados">No encontramos cursos ni lecciones. Prueba con otras palabras.</p>
+        }
+      </div>
+    }
 
     <ion-segment [value]="filtro()" (ionChange)="cambiarFiltro($event.detail.value)">
       <ion-segment-button value="todos"><ion-label>Todos</ion-label></ion-segment-button>

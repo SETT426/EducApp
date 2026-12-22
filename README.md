@@ -223,3 +223,8 @@ El código se encuentra disponible públicamente para revisión académica y con
 - **Interfaz adaptable:** tarjetas y controles coherentes, estilos compatibles con los colores de Ionic y ajustes para pantallas estrechas. La opción de desactivar animaciones se respeta globalmente.
 
 Las nuevas notas utilizan la clave local `educapp-notas-v1`. Se mantienen las claves existentes `educapp-progreso`, `educapp-perfil` y `educapp-tema-v2`.
+
+
+## Personalización visual
+
+En **Ajustes** se puede cambiar la apariencia global de EducApp. El usuario puede alternar entre modo claro y oscuro, elegir paletas (Azul noche, Verde bosque, Violeta, Grafito, Rosa y Océano) o definir colores principales y secundarios con selectores personalizados. Los cambios se reflejan en los fondos, superficies, tarjetas, barras, botones, iconos y navegación, con una vista previa en vivo. Las preferencias se guardan localmente en `educapp-tema-v2` y se conservan al volver a abrir la aplicación.

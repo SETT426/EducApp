@@ -74,6 +74,14 @@ export class CursosPage {
       .map((leccion) => ({ curso, leccion })));
   });
 
+  readonly ultima = computed(() => {
+    const guardada = this.progreso.ultimaLeccion();
+    if (!guardada) return null;
+    const curso = this.cursos.find((item) => item.id === guardada.cursoId);
+    const leccion = curso?.lecciones.find((item) => item.id === guardada.leccionId);
+    return curso && leccion ? { curso, leccion } : null;
+  });
+
   readonly acciones = [
     { texto: 'Continuar', icono: 'play', color: '#3b5bdb', ir: () => this.continuar() },
     { texto: 'Reto', icono: 'flash-outline', color: '#f76707', ir: () => this.irAlReto() },
@@ -115,7 +123,13 @@ export class CursosPage {
     return null;
   }
 
+  abrirLeccion(cursoId: string, leccionId: string): void {
+    this.nav.navigateForward(['/leccion', cursoId, leccionId]);
+  }
+
   continuar(): void {
+    const ultima = this.ultima();
+    if (ultima) { this.abrirLeccion(ultima.curso.id, ultima.leccion.id); return; }
     const proximo = this.proximo();
     if (proximo) {
       this.nav.navigateForward(['/leccion', proximo.curso.id, proximo.leccion.id]);

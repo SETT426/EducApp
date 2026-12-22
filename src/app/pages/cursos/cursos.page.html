@@ -100,6 +100,18 @@
       }
     </div>
 
+    @if (ultima(); as reciente) {
+      <ion-card class="continuar-card" button (click)="abrirLeccion(reciente.curso.id, reciente.leccion.id)">
+        <div class="continuar-icono"><ion-icon name="play"></ion-icon></div>
+        <div class="continuar-texto">
+          <span>CONTINUAR DONDE ME QUEDÉ</span>
+          <h3>{{ reciente.leccion.titulo }}</h3>
+          <p>{{ reciente.curso.titulo }}</p>
+        </div>
+        <ion-icon name="arrow-forward"></ion-icon>
+      </ion-card>
+    }
+
     <h3 class="seccion">Mis cursos</h3>
     <ion-searchbar placeholder="Buscar cursos o lecciones" [debounce]="200" (ionInput)="buscar($event.detail.value)"></ion-searchbar>
 

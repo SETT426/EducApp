@@ -137,6 +137,13 @@ html.sin-animaciones {
   .confeti span {
     animation: none !important;
   }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @keyframes flotar {
